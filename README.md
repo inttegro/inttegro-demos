@@ -39,11 +39,10 @@ contract checks in this repository.
 
 If these examples shorten your integration, [star the repository](https://github.com/inttegro/inttegro-demos) so other developers can find them.
 
-The repository is designed to live at `demos/` in the Commerce checkout. The
-web and server examples can also be cloned and run independently. Until the
-mobile SDKs and Java SDK 11.1.1 are published, the SwiftUI, Compose, Flutter,
-React Native, and Spring Boot examples resolve those SDKs from the parent
-Commerce checkout.
+Clone this repository on its own to run the web and [mobile demos](./MOBILE.md).
+The four mobile apps use published SDKs. Keep the shared `scripts/` directory
+alongside the apps when building for Android. The Spring Boot example still
+resolves Java SDK 11.1.1 from the parent Commerce checkout.
 
 ## Product stories
 

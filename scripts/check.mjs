@@ -775,6 +775,54 @@ for (const [id, templateId] of Object.entries(railwayTemplateIds)) {
   );
 }
 
+// A sibling Commerce checkout must never be needed to resolve a mobile SDK.
+const mobileSource = (file) => readFileSync(join(demosRoot, file), 'utf8').replaceAll('\r\n', '\n');
+const mobileConfig = [
+  'ios-swiftui/project.yml',
+  'ios-swiftui/InttegroSwiftUIDemo.xcodeproj/project.pbxproj',
+  'android-compose/settings.gradle.kts',
+  'android-compose/app/build.gradle.kts',
+  'flutter/pubspec.yaml',
+  'flutter/pubspec.lock',
+  'flutter/setup.py',
+  'react-native-expo/tsconfig.json',
+  'react-native-expo/package.json',
+  'react-native-expo/package-lock.json',
+  'react-native-expo/app.config.js',
+];
+for (const path of mobileConfig) {
+  assert.doesNotMatch(mobileSource(path), /\.\.\/sdks\/|XCLocalSwiftPackageReference/, path);
+}
+const iosPin = JSON.parse(mobileSource(
+  'ios-swiftui/InttegroSwiftUIDemo.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved',
+)).pins.find((pin) => pin.identity === 'inttegro-sdk-ios');
+assert.equal(iosPin?.kind, 'remoteSourceControl');
+assert.equal(iosPin.location, 'https://github.com/inttegro/inttegro-sdk-ios.git');
+assert(mobileSource('ios-swiftui/project.yml').includes(`exactVersion: ${iosPin.state.version}`));
+const installer = mobileSource('scripts/install-android-sdk.sh');
+const androidVersion = installer.match(/^version=(\d+\.\d+\.\d+)$/m)?.[1];
+assert(androidVersion);
+assert.match(installer, /^digest=[a-f0-9]{64}$/m);
+assert(mobileSource('android-compose/app/build.gradle.kts')
+  .includes(`com.inttegro:inttegro-payments:${androidVersion}`));
+for (const path of ['flutter/setup.py', 'react-native-expo/app.config.js']) {
+  assert(mobileSource(path).includes(`v${iosPin.state.version}`), `${path} must pin the native iOS release`);
+}
+for (const path of ['android-compose/settings.gradle.kts', 'flutter/setup.py', 'react-native-expo/app.config.js']) {
+  assert(mobileSource(path).includes(`android/${androidVersion}/inttegro-maven`), `${path} must use the Android release`);
+}
+const flutterPin = mobileSource('flutter/pubspec.yaml').match(/^  inttegro_flutter: (\d+\.\d+\.\d+)$/m)?.[1];
+assert(flutterPin);
+const flutterLock = mobileSource('flutter/pubspec.lock').split('\n  inttegro_flutter:\n')[1]?.split(/\n  \w/)[0];
+assert.match(flutterLock, /source: hosted/);
+assert.match(flutterLock, /sha256: "?[a-f0-9]{64}"?$/m);
+assert.match(flutterLock, /url: "https:\/\/pub\.dev"/);
+assert(flutterLock.includes(`version: "${flutterPin}"`));
+const expoSDK = JSON.parse(mobileSource('react-native-expo/package-lock.json')).packages['node_modules/@inttegro/react-native'];
+assert.equal(expoSDK.version, JSON.parse(mobileSource('react-native-expo/package.json')).dependencies['@inttegro/react-native']);
+assert.match(expoSDK.resolved, /^https:\/\/registry\.npmjs\.org\/@inttegro\/react-native\/-\//);
+assert.match(expoSDK.integrity, /^sha512-/);
+
 for (const id of ['ios-swiftui', 'android-compose', 'flutter', 'react-native-expo']) {
   const readme = readFileSync(join(demosRoot, id, 'README.md'), 'utf8');
   assert(readme.includes('## Deploy the companion backend'), `${id} must explain how to deploy its server trust boundary`);

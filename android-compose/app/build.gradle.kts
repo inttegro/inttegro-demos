@@ -49,7 +49,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":inttegro"))
+    implementation("com.inttegro:inttegro-payments:0.5.1")
     implementation(platform("androidx.compose:compose-bom:2026.09.00"))
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.compose.foundation:foundation")

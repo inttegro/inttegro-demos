@@ -30,3 +30,12 @@
 **/log/*.log
 **/bootstrap/cache/*.php
 **/storage/framework/views/*.php
+/.inttegro/
+/flutter/android/
+/flutter/ios/
+/flutter/.metadata
+/flutter/.gitignore
+/flutter/.idea/
+/flutter/*.iml
+/react-native-expo/android/
+/react-native-expo/ios/

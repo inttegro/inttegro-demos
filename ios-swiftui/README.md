@@ -11,10 +11,10 @@ to the host app's unified logging category without installing an exporter.
 
 ## Run
 
-Requirements: Xcode 16 or newer and XcodeGen 2.44 or newer.
+Use Xcode 26 or newer and an iOS 16 or newer device or simulator. The checked-in
+project resolves Inttegro 0.5.1 from GitHub with Swift Package Manager.
 
 ```sh
-xcodegen generate
 open InttegroSwiftUIDemo.xcodeproj
 ```
 
@@ -25,12 +25,13 @@ typical local value.
 
 ## Check
 
+Only run `xcodegen generate` if you edit `project.yml` (XcodeGen 2.44 or newer).
+
 ```sh
-xcodegen generate
 xcodebuild build \
   -project InttegroSwiftUIDemo.xcodeproj \
   -scheme InttegroSwiftUIDemo \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+  -destination 'generic/platform=iOS Simulator' \
   CODE_SIGNING_ALLOWED=NO
 ```
 

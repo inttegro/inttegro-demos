@@ -5,7 +5,8 @@ options:
     iOS: "16.0"
 packages:
   Inttegro:
-    path: ../../sdks/mobile/ios
+    url: https://github.com/inttegro/inttegro-sdk-ios.git
+    exactVersion: 0.5.1
 targets:
   InttegroSwiftUIDemo:
     type: application
@@ -14,6 +15,16 @@ targets:
       - InttegroSwiftUIDemo
     dependencies:
       - package: Inttegro
+        product: Inttegro
+    info:
+      path: InttegroSwiftUIDemo/Info.plist
+      properties:
+        CFBundleURLTypes:
+          - CFBundleURLSchemes:
+              - inttegro-demo
+              - inttegro-com.inttegro.demo.swiftui
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.inttegro.demo.swiftui

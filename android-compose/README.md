@@ -2,7 +2,7 @@
 
 **Kora Market** is a Material 3 product experience with category chips, product
 imagery, finish selection, fulfillment context, and a persistent checkout bar.
-It consumes the local Inttegro SDK module and presents
+It uses the published `com.inttegro:inttegro-payments:0.5.1` module and presents
 `InttegroPaymentSheet` without embedding a merchant API key.
 
 The app asks the Kora Market backend for a finalized mobile-money-only order,
@@ -32,6 +32,14 @@ data and never sends a payment.
 
 ## Run
 
+Install Android SDK Platform 37 and use a device or emulator running API 26
+or later. From `android-compose/`, download and verify the published Maven
+archive before the first Gradle sync.
+
+```sh
+bash ../scripts/install-android-sdk.sh
+```
+
 Set `INTTEGRO_DEMO_BACKEND_URL` or the `inttegroDemoBackendUrl` Gradle property,
 open this directory in Android Studio, let Gradle sync, choose an emulator, and
 run the `app` configuration. Android Emulator reaches a local Next.js server at
@@ -39,7 +47,7 @@ run the `app` configuration. Android Emulator reaches a local Next.js server at
 
 ## Check
 
-The repository includes a Gradle wrapper:
+After installing the SDK, build with the Gradle wrapper.
 
 ```sh
 ./gradlew :app:assembleDebug

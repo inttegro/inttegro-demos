@@ -1,0 +1,24 @@
+{
+  "originHash" : "c9769b3e22a7005102494b9414ddd4a22f27aad90bdd52ff4c97db4a6afea2ea",
+  "pins" : [
+    {
+      "identity" : "inttegro-sdk-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/inttegro/inttegro-sdk-ios.git",
+      "state" : {
+        "revision" : "4feee9ffd81ccaf48541b200852c7dd7e110d774",
+        "version" : "0.5.1"
+      }
+    },
+    {
+      "identity" : "stripe-ios-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/stripe/stripe-ios-spm.git",
+      "state" : {
+        "revision" : "a0fadd20d110f3f101b84cd11ebe27f7884a0cfa",
+        "version" : "27.2.0"
+      }
+    }
+  ],
+  "version" : 3
+}

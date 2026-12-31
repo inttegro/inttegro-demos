@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:inttegro_flutter/inttegro_flutter.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_backend.dart';
 
@@ -165,7 +165,7 @@ class _KoraProductScreenState extends State<KoraProductScreen> {
       ),
       bottomNavigationBar: Material(
         elevation: 16,
-        color: colors.surface.withOpacity(.96),
+        color: colors.surface.withValues(alpha: .96),
         child: SafeArea(
           top: false,
           child: Padding(
@@ -222,7 +222,7 @@ class _KoraProductScreenState extends State<KoraProductScreen> {
                     child: Chip(
                       avatar: const Icon(Icons.handshake_outlined, size: 17),
                       label: const Text('Small batch'),
-                      backgroundColor: colors.surface.withOpacity(.92),
+                      backgroundColor: colors.surface.withValues(alpha: .92),
                       side: BorderSide.none,
                       shape: const StadiumBorder(),
                     ),

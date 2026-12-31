@@ -11,12 +11,12 @@ import {
   ActivityIndicator,
   Image,
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
   View,
 } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { createCheckoutOrder } from "./src/demoBackend";
 
 /**
@@ -43,6 +43,14 @@ const finishes = [
 ];
 
 export default function App() {
+  return (
+    <SafeAreaProvider>
+      <KoraMarket />
+    </SafeAreaProvider>
+  );
+}
+
+function KoraMarket() {
   const [busy, setBusy] = useState(false);
   const [favorite, setFavorite] = useState(false);
   const [finish, setFinish] = useState(finishes[0]!.name);

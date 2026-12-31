@@ -11,13 +11,26 @@ native modules, so run it as an Expo development build.
 
 ## Install and check
 
+Use Node.js 24 and npm. The lockfile pins `@inttegro/react-native` 0.7.1
+from npm. For iOS, install Xcode 26 or newer and CocoaPods. For Android,
+install SDK Platform 37. Run these commands from `react-native-expo/`.
+
 ```sh
 cp .env.example .env
-npm install
+npm ci
 npm test
 ```
 
 ## Run
+
+Set `EXPO_PUBLIC_INTTEGRO_DEMO_BACKEND_URL` in `.env` to the reachable
+[companion backend](../MOBILE.md) origin. Use `http://127.0.0.1:3000` on
+the iOS simulator or `http://10.0.2.2:3000` on the Android emulator.
+Expo generates native projects from `app.config.js`. The configuration sets
+Kotlin 2.3.21 so Expo 58 can read the Android SDK's Kotlin metadata.
+If you generated native projects with a previous version, save any manual
+native edits before regenerating them with `npx expo prebuild --clean --no-install`.
+The Android run command downloads and verifies the native Maven archive.
 
 ```sh
 npm run ios
@@ -37,8 +50,8 @@ result still requires authoritative server-side payment verification.
 [![Deploy with Vercel](../assets/providers/vercel-button.svg)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Finttegro%2Finttegro-demos%2Ftree%2Fdeploy-nextjs-v1.8.3&project-name=inttegro-demo-nextjs&repository-name=inttegro-demo-nextjs&env=INTTEGRO_API_KEY%2CINTTEGRO_DEMO_PRODUCT_ID%2CINTTEGRO_DEMO_PRICE_ID%2CINTTEGRO_DEMO_CUSTOMER_ID%2CINTTEGRO_DEMO_PUBLIC_URL&envDescription=Add%20a%20dedicated%20Inttegro%20API%20key%2C%20active%20Product%20and%20Price%20IDs%2C%20demo%20Customer%20ID%2C%20and%20the%20public%20origin.&envLink=https%3A%2F%2Fstudio.inttegro.com%2Fkeys)
 
 These buttons create the Next.js companion service in your own account. Put its
-public origin in `INTTEGRO_DEMO_BACKEND_URL`; the native app never receives the
-server-held Inttegro API key. The buttons use release `v1.8.3`.
+public origin in `EXPO_PUBLIC_INTTEGRO_DEMO_BACKEND_URL`. Keep the Inttegro
+API key on the server. The buttons use release `v1.8.3`.
 
 ## Understand the integration
 

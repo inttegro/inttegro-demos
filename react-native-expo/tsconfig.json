@@ -4,7 +4,6 @@
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "paths": {
-      "@inttegro/react-native": ["../../sdks/react-native/src/index.ts"],
       "react-native": ["./node_modules/react-native/types_generated/index.d.ts"]
     }
   }

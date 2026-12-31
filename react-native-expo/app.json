@@ -9,6 +9,7 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
+      "scheme": "inttegro-com.inttegro.demo.reactnative",
       "bundleIdentifier": "com.inttegro.demo.reactnative"
     },
     "android": {

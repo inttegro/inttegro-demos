@@ -9,14 +9,17 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "typecheck": "tsc --noEmit",
-    "test": "npm run typecheck && node --test test/*.test.mjs"
+    "test": "npm run typecheck && node --test test/*.test.mjs",
+    "preandroid": "bash ../scripts/install-android-sdk.sh"
   },
   "dependencies": {
-    "@inttegro/react-native": "file:../../sdks/react-native",
+    "@inttegro/react-native": "0.7.1",
     "expo": "58.0.23",
+    "expo-build-properties": "58.0.12",
     "expo-status-bar": "58.0.4",
     "react": "19.3.0",
-    "react-native": "0.88.1"
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "5.11.1"
   },
   "devDependencies": {
     "@types/react": "19.3.0",

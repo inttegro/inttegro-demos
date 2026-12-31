@@ -12,21 +12,27 @@ the first device run.
 
 ## Create platform shells, install, and check
 
-This repository keeps generated Flutter platform shells out of the demo. Create
-them once with your installed Flutter SDK:
+Use Flutter 3.50.4 and Python 3. For iOS, install Xcode 26 or newer and
+CocoaPods. For Android, install SDK Platform 37. From `flutter/`, run the
+setup script to generate the platform projects, pin the native dependencies
+and fetch `inttegro_flutter` 0.6.1 from pub.dev. Run `python3 setup.py ios` or
+`python3 setup.py android` if you only need one platform.
 
 ```sh
-flutter create --platforms=android,ios --project-name inttegro_demo_flutter .
-flutter pub get
+python3 setup.py
 flutter analyze
 flutter test
 ```
 
 ## Run
 
+Use the [companion backend](../MOBILE.md) origin reachable from your device.
+For a local server, use `127.0.0.1` on the iOS simulator or `10.0.2.2` on
+the Android emulator.
+
 ```sh
 flutter run \
-  --dart-define=INTTEGRO_DEMO_BACKEND_URL=http://localhost:3000
+  --dart-define=INTTEGRO_DEMO_BACKEND_URL=http://127.0.0.1:3000
 ```
 
 The backend must expose `POST /mobile/orders` and return
